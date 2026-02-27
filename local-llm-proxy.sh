@@ -3,7 +3,8 @@
 # 替代 LiteLLM，直接使用 Python 标准库
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PID_FILE="/tmp/local-llm-proxy.pid"
+PID_FILE="${TMPDIR:-/tmp}/local-llm-proxy.pid"
+LOG_FILE="${TMPDIR:-/tmp}/local-llm-proxy.log"
 LOG_FILE="/tmp/local-llm-proxy.log"
 PROXY_SCRIPT="$SCRIPT_DIR/anthropic_ollama_proxy.py"
 
